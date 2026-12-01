@@ -1,19 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Instrument_Serif,
+  JetBrains_Mono,
+  Space_Grotesk,
+} from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Utkarsh Santosh Modhekar — BCS Student & Python Developer",
+  title: "Utkarsh Modhekar — BCS Student & Python Developer",
   description:
     "Portfolio of Utkarsh Santosh Modhekar, a Bachelor of Computer Science student at MGM University (class of 2026) focused on Python, computer science fundamentals and problem solving.",
   keywords: [
@@ -25,7 +39,7 @@ export const metadata: Metadata = {
     "online voting system",
   ],
   openGraph: {
-    title: "Utkarsh Santosh Modhekar — BCS Student & Python Developer",
+    title: "Utkarsh Modhekar — BCS Student & Python Developer",
     description:
       "BCS student at MGM University (class of 2026) with a focus on Python, computer science fundamentals and problem solving.",
     type: "website",
@@ -33,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08080a",
+  themeColor: "#09090a",
   colorScheme: "dark",
 };
 
@@ -41,9 +55,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-background text-foreground font-sans">
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         {children}
       </body>
     </html>
